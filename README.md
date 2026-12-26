@@ -50,14 +50,28 @@ npm test
 
 ## Deploy to Vercel (Hobby)
 
-1. Push this folder to a GitHub repository.
-2. In Vercel, choose **Add New → Project** and import the repository. Keep the defaults: framework **Other**, no build command. `vercel.json` already sets the output folder, routes and headers.
-3. Under **Settings → Environment Variables**, add `SESSION_SECRET` with a random value of at least 32 characters. Then redeploy. You can generate one with:
+Deploys go straight from your machine with the Vercel CLI. No Git integration is needed.
+
+**Every update:**
+
+```bash
+git push            # keep GitHub up to date
+npm run deploy      # runs the tests, then deploys to production only if they pass
+```
+
+**First-time setup on a new machine or account:**
+
+1. Install the CLI and sign in: `npm i -g vercel`, then `vercel login`.
+2. Link the folder: `vercel link`. This creates `.vercel/`, which git ignores.
+3. Add the session secret. It goes from the generator straight into Vercel and is never printed:
    ```bash
-   node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+   node -e "process.stdout.write(require('crypto').randomBytes(48).toString('base64url'))" \
+     | vercel env add SESSION_SECRET --environment production,preview --sensitive --yes
    ```
    Without it, deployed pages show a clear "missing SESSION_SECRET" message instead of running with a public key.
-4. *(Optional, for an exact lockout.)* Under **Storage → Marketplace**, add **Upstash Redis** (free) and connect it to the project. It adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`, which the lockout uses automatically.
+4. *(Optional, for an exact lockout.)* In the Vercel dashboard, under **Storage → Marketplace**, add **Upstash Redis** (free) and connect it to the project. It adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`, which the lockout picks up on the next deploy.
+
+`.vercelignore` keeps tests, scripts and local files out of the upload.
 
 ## Project layout
 
