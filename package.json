@@ -1,0 +1,14 @@
+{
+  "name": "aurora-coffee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium coffee member sign-in and rewards experience: serverless functions on Vercel, no dependencies. Portfolio showcase.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}

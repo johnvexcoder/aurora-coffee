@@ -1,0 +1,20 @@
+target/
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local preview launcher (points at a temp folder)
+.claude/launch.json
+
+# Earlier Spring Boot version, kept locally only
+.archive/
+
+# Node / Vercel
+node_modules/
+.vercel/
+.env*.local
+.vercel
+.env*

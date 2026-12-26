@@ -1,0 +1,10 @@
+# Only what the deployment needs: api/, lib/, public/, package.json, vercel.json
+.archive
+.claude
+.vscode
+test
+scripts
+README.md
+*.log
+.env*
+.vercel
