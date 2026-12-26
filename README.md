@@ -5,6 +5,8 @@ Aurora Coffee Co. is a **fictional brand**: the name, logo, illustration and cop
 
 **Stack:** Vercel serverless functions (Node 20+, Web `Request`/`Response`) · server-rendered HTML · hand-written CSS and vanilla JS · **zero npm dependencies**
 
+**Live demo:** https://aurora-coffee-virid.vercel.app
+
 **Demo account:** `member@auroracoffee.com` / `GoldenHour`. The sign-in page also has a **Fill it in** button.
 
 ---
