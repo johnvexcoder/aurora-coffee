@@ -4,6 +4,8 @@
 //
 //   npm run dev            → http://localhost:3000
 //   PORT=4000 npm run dev
+//
+// Code is loaded once: restart after editing api/ or lib/. CSS, JS and images in public/ are read fresh.
 
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -31,7 +33,7 @@ function configHeaders(pathname) {
 }
 
 async function callFunction(name, req, res, pathname) {
-  const mod = await import(pathToFileURL(join(root, "api", `${name}.js`)).href + `?t=${Date.now()}`);
+  const mod = await import(pathToFileURL(join(root, "api", `${name}.js`)).href);
   const handler = mod[req.method];
   if (typeof handler !== "function") {
     res.writeHead(405, { Allow: ["GET", "POST"].filter((m) => mod[m]).join(", ") }).end("Method Not Allowed");

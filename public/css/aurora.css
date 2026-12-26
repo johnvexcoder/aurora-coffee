@@ -744,6 +744,32 @@ img, svg { display: block; }
   font-size: 12.5px; color: var(--text-muted);
 }
 
+/* ---------- Credits ---------- */
+.credits {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  font-size: 12.5px; color: var(--text-muted);
+}
+.credits a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 600; color: var(--text-soft);
+  transition: color .2s var(--ease-out);
+}
+.credits a:hover { color: var(--link); }
+.credits svg { width: 14px; height: 14px; flex: none; }
+.credits__kofi svg { width: 16px; height: 16px; color: #ff5e5b; }
+.credits__sep { opacity: .45; }
+.credits--auth {
+  justify-content: center; text-align: center;
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);
+}
+/* Narrow column: name on its own line, links below, no dangling separator. */
+.credits--auth > span:first-child { flex-basis: 100%; }
+.credits--auth > .credits__sep:nth-child(2) { display: none; }
+@media (max-width: 640px) {
+  .app-footer .credits > span:first-child { flex-basis: 100%; }
+  .app-footer .credits > .credits__sep:nth-child(2) { display: none; }
+}
+
 /* ---------- Toasts ---------- */
 .toasts {
   position: fixed; left: 50%; bottom: 28px; z-index: 90;

@@ -101,6 +101,18 @@ vercel.json           routes, clean URLs, security headers
 - A single demo member keeps the project self-contained. A real product would load members from a database. Only `api/login.js` and `lib/config.js` would change.
 - Passkeys, magic links, sign-up, ordering and payments are shown in the UI but switched off. They show a short note explaining that.
 
+## Credits
+
+<p>
+  Designed &amp; built by <a href="https://johnvexcoder.github.io"><strong>Johnvexcoder</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/johnvexcoder/aurora-coffee"><img src="public/img/credits/github.svg" width="16" height="16" alt="" align="top">&nbsp;Repository</a>
+  &nbsp;·&nbsp;
+  <a href="https://ko-fi.com/johnvexcoder"><img src="public/img/credits/kofi.svg" width="16" height="16" alt="" align="top">&nbsp;Support on Ko-fi</a>
+</p>
+
+If this project helped or inspired you, a coffee on <a href="https://ko-fi.com/johnvexcoder">Ko-fi</a> keeps more of these coming. Thank you!
+
 ---
 
 *Portfolio concept. Aurora Coffee Co. is not a real company, and this project is not affiliated with any coffee brand.*
