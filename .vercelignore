@@ -8,3 +8,11 @@ README.md
 *.log
 .env*
 .vercel
+
+# Notes and docs never ship
+*.md
+docs
+.cursor
+.windsurf
+.codex
+.gemini

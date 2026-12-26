@@ -18,3 +18,17 @@ node_modules/
 .env*.local
 .vercel
 .env*
+
+# Only README.md is published. AI/agent notes and docs stay local.
+*.md
+*.MD
+!/README.md
+docs/
+.claude/
+.cursor/
+.windsurf/
+.codex/
+.gemini/
+.aider*
+.continue/
+.github/copilot-instructions.md
